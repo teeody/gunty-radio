@@ -1,18 +1,26 @@
 # Gunty Radio
 
-Satellite-radio-style web radio player. Clean **SiriusXM Tour Radio / 360L home-radio vibe** with a
-portable-radio feel on mobile (Stiletto-2 style): dark chassis, brushed-metal trim, big backlit LCD,
-hardware keys, LEDs, a rotary volume knob, live station search, genre filters with custom icons,
-and resilient stream fallback.
+Web radio player in a **cyberpunk Christmas** style ("Neon Noël"): neon-magenta/cyan night-city
+chrome on deep violet, twinkling string lights, falling snow, a scrolling neon ticker, and a
+backlit LCD in a dark hardware-radio chassis — with a portable-radio layout on mobile.
 
 ## Features
-- Hardware-radio UI: dark chassis + metal trim, backlit LCD screen, scanlines, signal/LED indicators
-- Responsive: wide 360L-style home layout on desktop, portable-radio layout on mobile
+- Cyberpunk-Christmas hardware UI: neon-violet chassis, backlit LCD, scanlines, LEDs, rotary volume knob
+- **Spinning vinyl record** next to the player (spins only while audio is playing; click it for Play/Pause)
+- **Always-visible Play ⏵ / Stop ⏹ transport controls** with labels and sensible disabled states
+  (Stop keeps the last station; pressing Play resumes/restarts it)
+- Christmas touches: string-light garland, snowfall, neon ticker, tree logo
+- Responsive: wide home layout on desktop, portable layout on mobile
 - **Presets / Favorites bank** (8 numbered keys) with quick play
 - **Cool custom icons for every genre** (inline SVG, no external assets)
 - Live station search and genre filters
 - Yacht Rock and Portugal categories
-- Stream fallback URLs for selected stations
+- Stream fallback URLs for selected stations; every primary is the **highest-quality stream
+  verified for that station** (e.g. Radio Paradise 320k AAC, WFMU 256k AAC, KEXP 160k AAC,
+  KUTX 192k MP3, best AAC variants for Mega Hits/WXXI/WDHA/WUOM)
+- HLS (.m3u8) stations supported beyond Safari via a guarded Hls.js fallback (native playback
+  preferred where available; plain playback needs no CORS — the `<audio>` element sends no
+  Referer, which SomaFM requires)
 - Live ICY "now playing" track identification (with click-to-edit fallback)
 - Report-a-problem link (top and bottom)
 
@@ -21,7 +29,10 @@ WSOU 89.5 FM · WBJB 90.5 The Night · Pure Rock Radio · ALL-Underground Hip Ho
 Third Rock Radio · punkrockradio.ca · 94.7 The Block
 
 ## Stream health
-All station streams (primary + fallback) are verified working. Run the checker:
+All 67 stations (94 stream URLs incl. fallbacks) are verified working: ffprobe/decode checks pass
+(one transient live-stream packet glitch on the WFMU 256k AAC decode test passed 3/3 on retry and
+plays in-browser) and a headless-Chromium playback sweep played **67/67 stations** — every
+station's primary URL is the best-quality variant found for it. Run the checker:
 
 ```sh
 node tools/check-streams.mjs index.html stream-report.json
