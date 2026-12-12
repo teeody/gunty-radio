@@ -113,11 +113,18 @@ body::after{content:"";position:fixed;left:-10%;right:-10%;bottom:-4%;height:36v
   font-family:"Arial Black",Impact,Tahoma,sans-serif;text-shadow:0 0 6px rgba(255,42,109,.7),0 0 20px rgba(255,42,109,.4),0 2px 0 #000}
 .logo-text small{display:block;font-size:8.5px;letter-spacing:3px;color:var(--lcd-accent);font-weight:700;margin-top:3px;text-transform:uppercase;font-family:Tahoma,sans-serif}
 
-/* device model badge */
-.model-badge{font:700 9px "Courier New",monospace;letter-spacing:1.5px;color:var(--metal-mid);text-transform:uppercase;
-  padding:4px 8px;border:1px solid #2a313d;border-radius:5px;background:#0c0f15;white-space:nowrap;margin-left:auto}
+/* big header STOP button */
+.big-stop-btn{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;padding:11px 22px;border-radius:10px;border:1px solid #000;cursor:pointer;
+  background:linear-gradient(180deg,#ff5c7a,#d11a2c);color:#fff;font:900 14px "Arial Black",Impact,Tahoma,sans-serif;letter-spacing:2px;text-transform:uppercase;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 3px rgba(0,0,0,.4),0 3px 8px rgba(209,26,44,.45);transition:transform .12s,filter .12s,opacity .12s}
+.big-stop-btn svg{width:13px;height:13px;flex-shrink:0}
+.big-stop-btn:hover:not(:disabled){filter:brightness(1.14);transform:translateY(-1px)}
+.big-stop-btn:active:not(:disabled){transform:translateY(1px)}
+.big-stop-btn:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.big-stop-btn:disabled{opacity:.38;cursor:not-allowed;filter:grayscale(.55)}
+.big-stop-btn.live{animation:glowPulse 2.2s ease-in-out infinite}
 
-.search-wrap{flex:1;min-width:200px;max-width:420px;position:relative}
+.search-wrap{flex:1;min-width:200px;position:relative}
 .search{width:100%;padding:10px 12px 10px 36px;background:linear-gradient(180deg,#0a0f17,#0d141e);border:1px solid #000;border-radius:8px;
   color:var(--lcd-accent2);font:600 13px "Courier New",ui-monospace,monospace;outline:none;
   box-shadow:inset 0 1px 3px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,42,109,.1)}
@@ -199,6 +206,10 @@ body::after{content:"";position:fixed;left:-10%;right:-10%;bottom:-4%;height:36v
 .preset-key.playing .preset-num{background:linear-gradient(180deg,#ff7aa8,#ff2a6d);color:#04121f}
 .preset-name{flex:1;min-width:0;font:700 10.5px Tahoma,sans-serif;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
 .preset-icon{flex-shrink:0;width:15px;height:15px;color:var(--lcd-accent)}
+.preset-play{flex-shrink:0;width:26px;height:26px;border-radius:50%;border:1px solid #000;background:var(--key-grad);color:var(--lcd-accent2);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 2px rgba(0,0,0,.45),0 2px 3px rgba(0,0,0,.4);transition:transform .12s,filter .12s}
+.preset-play svg{width:11px;height:11px}
+.preset-key:hover .preset-play{background:linear-gradient(180deg,#ff7aa8,#ff2a6d);color:#fff;transform:scale(1.12)}
+.preset-key.playing .preset-play{background:linear-gradient(180deg,#ff7aa8,#ff2a6d);color:#fff;animation:glowPulse 2.6s ease-in-out infinite}
 @media(max-width:560px){.presets-grid{grid-template-columns:repeat(2,1fr)}}
 
 /* ============================ MAIN / GRID ============================ */
@@ -378,7 +389,7 @@ body::after{content:"";position:fixed;left:-10%;right:-10%;bottom:-4%;height:36v
   .radio-foot{display:none}
   .header-inner{gap:8px}
   .logo-text{font-size:18px}
-  .model-badge{display:none}
+  .big-stop-btn{padding:9px 16px;font-size:12px}
   .search-wrap{order:3;max-width:100%;flex-basis:100%}
   .radio-screen{margin:4px 0 0;padding:10px}
   .screen-status{font-size:9px;gap:7px}
@@ -409,7 +420,7 @@ body::after{content:"";position:fixed;left:-10%;right:-10%;bottom:-4%;height:36v
         <div class="logo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.2l.9 1.9 2.1.3-1.5 1.5.35 2.1L12 7l-1.85 1 .35-2.1L9 4.4l2.1-.3z" fill="#ffd257"/><path d="M12 5.5L17 12h-2.6L18.5 17h-13L9.6 12H7z" fill="rgba(46,255,139,.18)" stroke="#2eff8b" stroke-width="1.3" stroke-linejoin="round"/><path d="M12 17v4M9 21h6" stroke="#ff2a6d" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="13.5" r=".9" fill="#05d9e8"/><circle cx="14" cy="15" r=".9" fill="#ff2a6d"/></svg></div>
         <div class="logo-text">Gunty Radio<small>Neon Noël &middot; Cyberpunk Christmas</small></div>
       </div>
-      <span class="model-badge" aria-hidden="true">MODEL GR-360L &middot; NEON NOËL EDITION</span>
+      <button class="big-stop-btn" id="bigStopBtn" title="Stop playing" aria-label="Stop playing" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg><span>Stop</span></button>
       <a class="report-link" href="mailto:teeody%2Bgithub@proton.me?subject=Gunty%20Radio%20Problem%20Report">Report a problem</a>
       <div class="search-wrap">
         <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
@@ -1617,20 +1628,29 @@ function renderPresets(filter, search){
         '<span>Presets &middot; Favorites</span><span class="spacer"></span>'+
         '<span class="count">'+items.length+' stations</span></div>'+
       '<div class="presets-grid">'+
-        items.map((s,i) =>
-          '<button class="preset-key'+(currentStation?.id===s.id && isPlaying?' playing':'')+'" data-id="'+s.id+'" title="Preset '+(i+1)+': '+s.name+'">'+
+        items.map((s,i) => {
+          const isCurrent = currentStation?.id===s.id;
+          const isThisPlaying = isCurrent && isPlaying;
+          const playIcon = isThisPlaying
+            ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>'
+            : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+          const action = isThisPlaying ? 'Pause' : (isCurrent ? 'Resume' : 'Play');
+          return '<button class="preset-key'+(isThisPlaying?' playing':'')+'" data-id="'+s.id+'" title="Preset '+(i+1)+': '+s.name+' — '+action+'" aria-label="'+action+' '+s.name+'">'+
             '<span class="preset-num">'+(i+1)+'</span>'+
             '<span class="preset-name">'+(FAVORITE_LABELS[s.id]||s.name)+'</span>'+
             '<span class="preset-icon">'+genreIcon(s.filter)+'</span>'+
-          '</button>'
-        ).join('')+
+            '<span class="preset-play">'+playIcon+'</span>'+
+          '</button>';
+        }).join('')+
       '</div></div>';
   host.querySelectorAll('.preset-key').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       const station = stations.find(s => s.id===btn.dataset.id);
       if(!station) return;
-      if(currentStation?.id===station.id && isPlaying) pauseStation(); else playStation(station);
+      if(currentStation?.id===station.id && isPlaying) pauseStation();
+      else if(currentStation?.id===station.id) resumeStation();
+      else playStation(station);
     });
   });
 }
@@ -1894,6 +1914,7 @@ npPlayBtn.addEventListener('click', () => {
 });
 
 npStopBtn.addEventListener('click', stopStation);
+document.getElementById('bigStopBtn')?.addEventListener('click', stopStation);
 
 searchInput.addEventListener('input', () => {
   renderStations(getCurrentFilter(), searchInput.value.toLowerCase());
@@ -1930,6 +1951,8 @@ updatePlayButton = function(){
   npPlayBtn.disabled = !currentStation && !lastStation;
   npPlayBtn.setAttribute('aria-label', isPlaying ? 'Pause' : 'Play');
   npStopBtn.disabled = !currentStation;
+  const bigStop = document.getElementById('bigStopBtn');
+  if(bigStop){ bigStop.disabled = !currentStation; bigStop.classList.toggle('live', isPlaying); }
 };
 npIcon.innerHTML = genreIcon('all');
 updatePlayButton();

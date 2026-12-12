@@ -8,7 +8,9 @@ backlit LCD in a dark hardware-radio chassis — with a portable-radio layout on
 - Cyberpunk-Christmas hardware UI: neon-violet chassis, backlit LCD, scanlines, LEDs, rotary volume knob
 - **Spinning vinyl record** next to the player (spins only while audio is playing; click it for Play/Pause)
 - **Always-visible Play ⏵ / Stop ⏹ transport controls** with labels and sensible disabled states
-  (Stop keeps the last station; pressing Play resumes/restarts it)
+  (Stop keeps the last station; pressing Play resumes/restarts it), plus a big header **STOP** button
+- **Favorite presets have the same Play/Pause controls as station cards** (round button per preset:
+  ▶ to play/resume, ❚❚ while that preset is playing)
 - Christmas touches: string-light garland, snowfall, neon ticker, tree logo
 - Responsive: wide home layout on desktop, portable layout on mobile
 - **Presets / Favorites bank** (8 numbered keys) with quick play
