@@ -49,3 +49,9 @@ Open `index.html` in a browser, or serve the folder with any static web server.
 
 ## Live site
 https://teeody.github.io/gunty-radio/
+
+## Android app
+- APK (sideload): https://teeody.github.io/gunty-radio/gunty-radio.apk
+  (`com.teeody.guntyradio`, Android Auto media app; SHA-256
+  `4942cabdb265a255bbc628bad7005ad65fc0a84b449177a24c5073637794121c`)
+- Session transcript PDF: https://teeody.github.io/gunty-radio/gunty-radio-session-transcript.pdf
