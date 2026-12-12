@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gunty Radio — Cyberpunk Christmas</title>
+<title>Gunty Radio</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff2a6d'/%3E%3Ctext x='32' y='45' font-size='36' font-family='Arial' font-weight='900' fill='white' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#0d0620">
 <meta name="referrer" content="no-referrer">
 <style>
 /* ============================================================================
-   GUNTY RADIO — Cyberpunk Christmas ("Neon Noël"): neon-magenta/cyan night-city
+   GUNTY RADIO — neon-magenta/cyan night-city
    chrome on deep violet, string lights + snowfall, spinning vinyl by the player
    ========================================================================== */
 
@@ -17,7 +17,7 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
 :root{
-  /* cyberpunk chassis — deep violet night-city */
+  /* chassis — deep violet night-city */
   --bg:#060310; --bg2:#0d0620; --panel:#170b2e; --panel2:#100826; --panel3:#221243;
   --edge-hi:#4b2a85; --edge-lo:#03020a; --line:#33205e;
   /* chrome tinted violet */
@@ -50,7 +50,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;z-
   background:
     radial-gradient(2px 2px at 20% 30%,rgba(255,255,255,.04),transparent),
     repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0,rgba(255,255,255,.012) 1px,transparent 1px,transparent 4px);}
-/* cyberpunk horizon grid */
+/* neon horizon grid */
 body::after{content:"";position:fixed;left:-10%;right:-10%;bottom:-4%;height:36vh;z-index:0;pointer-events:none;opacity:.5;
   background:
     repeating-linear-gradient(90deg,rgba(255,42,109,.20) 0,rgba(255,42,109,.20) 1px,transparent 1px,transparent 52px),
@@ -256,7 +256,7 @@ body::after{content:"";position:fixed;left:-10%;right:-10%;bottom:-4%;height:36v
 .station-card.playing .station-play-btn{background:linear-gradient(180deg,#ff7aa8,#ff2a6d);color:#04121f;animation:glowPulse 2.6s ease-in-out infinite}
 
 /* ============================ HARDWARE CONTROL STRIP ============================ */
-.now-playing-bar{position:relative;z-index:50;margin:12px 4px 4px;padding:12px 14px;display:block;border-radius:11px;border:1px solid #000;
+.now-playing-bar{position:relative;z-index:50;margin:10px 4px 10px;padding:12px 14px;display:block;border-radius:11px;border:1px solid #000;
   background:linear-gradient(180deg,#1d2430,#11151d);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 -1px 0 rgba(0,0,0,.5),0 3px 8px rgba(0,0,0,.4)}
 .now-playing-bar.active{display:block}
 .now-playing-bar::before{content:'';position:absolute;top:0;left:14px;right:14px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#ff2a6d 50%,#05d9e8);opacity:.85}
@@ -418,42 +418,16 @@ body::after{content:"";position:fixed;left:-10%;right:-10%;bottom:-4%;height:36v
     <div class="header-inner">
       <div class="logo">
         <div class="logo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.2l.9 1.9 2.1.3-1.5 1.5.35 2.1L12 7l-1.85 1 .35-2.1L9 4.4l2.1-.3z" fill="#ffd257"/><path d="M12 5.5L17 12h-2.6L18.5 17h-13L9.6 12H7z" fill="rgba(46,255,139,.18)" stroke="#2eff8b" stroke-width="1.3" stroke-linejoin="round"/><path d="M12 17v4M9 21h6" stroke="#ff2a6d" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="13.5" r=".9" fill="#05d9e8"/><circle cx="14" cy="15" r=".9" fill="#ff2a6d"/></svg></div>
-        <div class="logo-text">Gunty Radio<small>Neon Noël &middot; Cyberpunk Christmas</small></div>
+        <div class="logo-text">Gunty Radio<small>Web Tuner &middot; Home &amp; Portable</small></div>
       </div>
       <button class="big-stop-btn" id="bigStopBtn" title="Stop playing" aria-label="Stop playing" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg><span>Stop</span></button>
-      <a class="report-link" href="mailto:teeody%2Bgithub@proton.me?subject=Gunty%20Radio%20Problem%20Report">Report a problem</a>
+      <a class="report-link" href="mailto:teeody%2Bgithub@proton.me?subject=Gunty%20Radio%20Request%20or%20Problem%20Report">Request station or report problem</a>
       <div class="search-wrap">
         <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <input type="text" class="search" placeholder="Search stations..." id="searchInput">
       </div>
     </div>
   </header>
-
-  <div class="radio-screen" id="radioScreen">
-    <div class="screen-status">
-      <span class="led on-green" id="ledPower" title="Power"></span>
-      <span class="brand">GUNTY RADIO</span>
-      <span class="screen-title" id="screenTitle">CHANNEL GUIDE</span>
-      <span class="spacer"></span>
-      <span class="signal live" id="signalBars" title="Signal"><i></i><i></i><i></i><i></i></span>
-      <span id="ledLive" class="led" title="Live"></span>
-      <span>LIVE</span>
-      <span id="clock">--:--</span>
-    </div>
-
-    <div class="filters" id="filters" role="group" aria-label="Genres"></div>
-
-    <div class="neon-ticker" aria-hidden="true"><div class="ticker-track"><span>&#9733; NEON NOËL <b>&#9733;</b> SEASON'S STREAMINGS <b>&#9733;</b> BEST QUALITY ON EVERY STATION <b>&#9733;</b> GUNTY RADIO <b>&#9733;</b>&nbsp;</span><span>&#9733; NEON NOËL <b>&#9733;</b> SEASON'S STREAMINGS <b>&#9733;</b> BEST QUALITY ON EVERY STATION <b>&#9733;</b> GUNTY RADIO <b>&#9733;</b>&nbsp;</span></div></div>
-
-    <main class="main">
-      <div id="presets"></div>
-      <div class="stations-grid" id="stationsGrid"></div>
-      <div class="no-results" id="noResults" style="display:none">
-        <div class="no-results-icon">:(</div>
-        <p>No stations found</p>
-      </div>
-    </main>
-  </div>
 
   <div class="now-playing-bar" id="nowPlayingBar">
     <div class="now-playing-inner">
@@ -487,6 +461,33 @@ body::after{content:"";position:fixed;left:-10%;right:-10%;bottom:-4%;height:36v
       </div>
     </div>
   </div>
+
+  <div class="radio-screen" id="radioScreen">
+    <div class="screen-status">
+      <span class="led on-green" id="ledPower" title="Power"></span>
+      <span class="brand">GUNTY RADIO</span>
+      <span class="screen-title" id="screenTitle">CHANNEL GUIDE</span>
+      <span class="spacer"></span>
+      <span class="signal live" id="signalBars" title="Signal"><i></i><i></i><i></i><i></i></span>
+      <span id="ledLive" class="led" title="Live"></span>
+      <span>LIVE</span>
+      <span id="clock">--:--</span>
+    </div>
+
+    <div class="filters" id="filters" role="group" aria-label="Genres"></div>
+
+    <div class="neon-ticker" aria-hidden="true"><div class="ticker-track"><span>&#9733; SEASON'S STREAMINGS <b>&#9733;</b> BEST QUALITY ON EVERY STATION <b>&#9733;</b> GUNTY RADIO <b>&#9733;</b>&nbsp;</span><span>&#9733; SEASON'S STREAMINGS <b>&#9733;</b> BEST QUALITY ON EVERY STATION <b>&#9733;</b> GUNTY RADIO <b>&#9733;</b>&nbsp;</span></div></div>
+
+    <main class="main">
+      <div id="presets"></div>
+      <div class="stations-grid" id="stationsGrid"></div>
+      <div class="no-results" id="noResults" style="display:none">
+        <div class="no-results-icon">:(</div>
+        <p>No stations found</p>
+      </div>
+    </main>
+  </div>
+
 </div>
 
 <div class="error-toast" id="errorToast"></div>
@@ -1656,6 +1657,7 @@ function renderPresets(filter, search){
 }
 
 function renderStations(filter = 'all', search = '') {
+  updateScreenTitle();
   renderPresets(filter, search);
   const filtered = stations.filter(s => {
     const matchFilter = filter === 'all'
@@ -1735,6 +1737,7 @@ function renderStations(filter = 'all', search = '') {
 function playStation(station) {
   currentStation = station;
   lastStation = station;
+  setMediaMetadata(station);
   currentUrlIndex = 0;
   isPlaying = true;
 
@@ -1748,6 +1751,26 @@ function playStation(station) {
   scanStreamForTrack(station.url);
   renderStations(getCurrentFilter(), searchInput.value.toLowerCase());
   updatePlayButton();
+}
+
+function setMediaMetadata(station) {
+  if (!('mediaSession' in navigator) || !window.MediaMetadata) return;
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: station.name,
+      artist: 'Gunty Radio',
+      album: 'Gunty Radio — Live',
+      artwork: [{ src: 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%23ff2a6d%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2736%27 font-family=%27Arial%27 font-weight=%27900%27 fill=%27white%27 text-anchor=%27middle%27%3EG%3C/text%3E%3C/svg%3E', sizes: '512x512', type: 'image/svg+xml' }]
+    });
+  } catch (e) {}
+}
+
+function playAdjacentStation(delta) {
+  if (!stations.length) return;
+  const base = currentStation || lastStation;
+  const idx = base ? stations.findIndex(s => s.id === base.id) : -1;
+  const next = stations[(idx + delta + stations.length) % stations.length] || stations[0];
+  playStation(next);
 }
 
 function teardownHls() {
@@ -1862,6 +1885,15 @@ function showError(msg) {
   setTimeout(() => errorToast.classList.remove('show'), 4000);
 }
 
+function updateScreenTitle() {
+  const el = document.getElementById('screenTitle');
+  if (!el) return;
+  const filter = getCurrentFilter();
+  if (filter === 'all') { el.textContent = 'CHANNEL GUIDE'; return; }
+  const genre = GENRES.find(g => g.key === filter);
+  el.textContent = genre ? genre.label.toUpperCase() : 'CHANNEL GUIDE';
+}
+
 function getCurrentFilter() {
   const active = filtersEl.querySelector('.filter-btn.active');
   return active ? active.dataset.filter : 'all';
@@ -1937,6 +1969,11 @@ renderFilters();
 filtersEl.addEventListener('click', () => { setTimeout(renderFilters, 0); });
 
 // power/LED + eq state sync
+function syncMediaSessionPlayback(){
+  if(!('mediaSession' in navigator)) return;
+  try { navigator.mediaSession.playbackState = !currentStation ? 'none' : (isPlaying ? 'playing' : 'paused'); } catch(e) {}
+}
+
 const _origUpdatePlayButton = updatePlayButton;
 updatePlayButton = function(){
   _origUpdatePlayButton();
@@ -1953,11 +1990,23 @@ updatePlayButton = function(){
   npStopBtn.disabled = !currentStation;
   const bigStop = document.getElementById('bigStopBtn');
   if(bigStop){ bigStop.disabled = !currentStation; bigStop.classList.toggle('live', isPlaying); }
+  syncMediaSessionPlayback();
 };
 npIcon.innerHTML = genreIcon('all');
 updatePlayButton();
 const vinylRecordEl = document.getElementById('vinylRecord');
 if(vinylRecordEl){ vinylRecordEl.addEventListener('click', () => npPlayBtn.click()); }
+
+/* Media Session: keeps playback alive on the lock screen / in the background
+   (Android Chrome, Safari, desktop) and wires up system media controls. */
+if('mediaSession' in navigator){
+  const setMediaAction = (name, fn) => { try { navigator.mediaSession.setActionHandler(name, fn); } catch(e) {} };
+  setMediaAction('play', () => { if(isPlaying) return; if(currentStation) resumeStation(); else if(lastStation) playStation(lastStation); });
+  setMediaAction('pause', () => pauseStation());
+  setMediaAction('stop', () => stopStation());
+  setMediaAction('nexttrack', () => playAdjacentStation(1));
+  setMediaAction('previoustrack', () => playAdjacentStation(-1));
+}
 
 // clock on the screen
 function tickClock(){
@@ -2067,7 +2116,7 @@ setInterval(tickClock, 15000);
   <div class="site-footer-inner">
     <span class="footer-brand">GUNTY RADIO</span>
     <span class="footer-copy">Neon nights, twinkle lights &mdash; loud streams all night.</span>
-    <a class="report-link footer-report" href="mailto:teeody%2Bgithub@proton.me?subject=Gunty%20Radio%20Problem%20Report">Report a problem</a>
+    <a class="report-link footer-report" href="mailto:teeody%2Bgithub@proton.me?subject=Gunty%20Radio%20Request%20or%20Problem%20Report">Request station or report problem</a>
   </div>
 </footer>
 </body>

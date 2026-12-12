@@ -1,11 +1,15 @@
 # Gunty Radio
 
-Web radio player in a **cyberpunk Christmas** style ("Neon Noël"): neon-magenta/cyan night-city
-chrome on deep violet, twinkling string lights, falling snow, a scrolling neon ticker, and a
-backlit LCD in a dark hardware-radio chassis — with a portable-radio layout on mobile.
+Web radio player in a neon night-city style: magenta/cyan chrome on deep violet, twinkling
+string lights, falling snow, a scrolling neon ticker, and a backlit LCD in a dark
+hardware-radio chassis — with a portable-radio layout on mobile. The player bar sits at the top
+(under the search box, above the channel guide), and playback keeps going on the lock screen /
+in the background via the Media Session API.
 
 ## Features
-- Cyberpunk-Christmas hardware UI: neon-violet chassis, backlit LCD, scanlines, LEDs, rotary volume knob
+- Neon hardware UI: violet chassis, backlit LCD, scanlines, LEDs, rotary volume knob
+- On-screen title shows **CHANNEL GUIDE** on All and the selected genre (e.g. PUNK, FAVORITES)
+  otherwise — essential on mobile, where genre buttons are icon-only
 - **Spinning vinyl record** next to the player (spins only while audio is playing; click it for Play/Pause)
 - **Always-visible Play ⏵ / Stop ⏹ transport controls** with labels and sensible disabled states
   (Stop keeps the last station; pressing Play resumes/restarts it), plus a big header **STOP** button
@@ -24,7 +28,7 @@ backlit LCD in a dark hardware-radio chassis — with a portable-radio layout on
   preferred where available; plain playback needs no CORS — the `<audio>` element sends no
   Referer, which SomaFM requires)
 - Live ICY "now playing" track identification (with click-to-edit fallback)
-- Report-a-problem link (top and bottom)
+- "Request station or report problem" link (top and bottom)
 
 ### Favorites presets
 WSOU 89.5 FM · WBJB 90.5 The Night · Pure Rock Radio · ALL-Underground Hip Hop · FX Radio ·
