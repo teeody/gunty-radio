@@ -111,7 +111,7 @@ body::after{content:"";position:fixed;left:-10%;right:-10%;bottom:-4%;height:36v
 .logo-icon svg{width:23px;height:23px}
 .logo-text{font-size:21px;font-weight:900;letter-spacing:1.5px;line-height:1;color:#ffe9f7;text-transform:uppercase;
   font-family:"Arial Black",Impact,Tahoma,sans-serif;text-shadow:0 0 6px rgba(255,42,109,.7),0 0 20px rgba(255,42,109,.4),0 2px 0 #000}
-.logo-text small{display:block;font-size:8.5px;letter-spacing:3px;color:var(--lcd-accent);font-weight:700;margin-top:3px;text-transform:uppercase;font-family:Tahoma,sans-serif}
+
 
 /* big header STOP button */
 .big-stop-btn{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;padding:11px 22px;border-radius:10px;border:1px solid #000;cursor:pointer;
@@ -293,29 +293,17 @@ body::after{content:"";position:fixed;left:-10%;right:-10%;bottom:-4%;height:36v
 .np-btn-stop{color:#ffb3bd}
 .np-btn-stop:hover{background:linear-gradient(180deg,#ff6b7a,#d11a2c);color:#fff;transform:scale(1.06)}
 
-/* volume knob (rotary) + fallback slider */
-.np-volume{display:flex;align-items:center;gap:9px;flex-shrink:0}
-.np-volume svg.speaker{width:16px;height:16px;color:var(--lcd-dim);flex-shrink:0}
-.vol-label{font:700 9px "Courier New",monospace;letter-spacing:1px;color:var(--lcd-dim);text-transform:uppercase}
-.knob{position:relative;width:46px;height:46px;border-radius:50%;cursor:grab;flex-shrink:0;touch-action:none;user-select:none;
-  background:radial-gradient(circle at 50% 32%,#4b2a85,#1c0b3d 70%,#0a0218);
-  border:1px solid #000;box-shadow:inset 0 2px 4px rgba(255,255,255,.18),inset 0 -3px 6px rgba(0,0,0,.6),0 3px 7px rgba(0,0,0,.5)}
-.knob:active{cursor:grabbing}
-.knob::before{content:"";position:absolute;inset:5px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#3d1a6e,#170b33);box-shadow:inset 0 1px 1px rgba(255,255,255,.12)}
-.knob::after{content:"";position:absolute;left:50%;top:5px;width:3px;height:11px;border-radius:2px;background:var(--lcd-accent2);box-shadow:0 0 5px var(--lcd-accent);
-  transform-origin:50% 17px;transform:translateX(-50%) rotate(var(--knob-angle,0deg))}
-.knob-ticks{position:absolute;inset:-4px;pointer-events:none;border-radius:50%}
-/* tick ring drawn via conic-gradient mask */
-.knob-wrap{position:relative;width:46px;height:46px}
-.knob-wrap .knob{inset:0;position:absolute}
-.knob-wrap::before{content:"";position:absolute;inset:-5px;border-radius:50%;pointer-events:none;opacity:.5;
-  background:repeating-conic-gradient(from 225deg,#5a6473 0deg 2deg,transparent 2deg 24.5deg);-webkit-mask:radial-gradient(circle,transparent 20px,#000 21px,#000 23px,transparent 24px);mask:radial-gradient(circle,transparent 20px,#000 21px,#000 23px,transparent 24px)}
-
-/* keep real slider for accessibility but hide visually when knob present */
-.volume-slider{-webkit-appearance:none;appearance:none;width:84px;height:5px;border-radius:3px;background:#243042;outline:none;cursor:pointer}
-.volume-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:15px;height:15px;border-radius:50%;background:var(--metal-grad);border:none;cursor:pointer;box-shadow:0 0 8px rgba(255,42,109,.5)}
-.volume-slider::-moz-range-thumb{width:15px;height:15px;border-radius:50%;border:none;background:#c4ccd6;cursor:pointer}
-.volume-slider.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* volume slider (touch-friendly) */
+.np-volume{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.np-volume svg.speaker{width:18px;height:18px;color:var(--lcd-dim);flex-shrink:0}
+.vol-label{font:700 11px "Courier New",monospace;color:var(--lcd-accent2);min-width:36px;text-align:center}
+.volume-slider{--fill:75%;-webkit-appearance:none;appearance:none;width:150px;height:28px;background:transparent;cursor:pointer;flex-shrink:0;margin:0}
+.volume-slider::-webkit-slider-runnable-track{height:8px;border-radius:5px;border:1px solid #000;box-shadow:inset 0 1px 3px rgba(0,0,0,.6);background:linear-gradient(90deg,#ff2a6d,#05d9e8 var(--fill),#241243 var(--fill))}
+.volume-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd9e8,#ff7aa8 45%,#c21847);border:1px solid #000;box-shadow:0 2px 6px rgba(0,0,0,.55),0 0 8px rgba(255,42,109,.5)}
+.volume-slider::-moz-range-track{height:8px;border-radius:5px;background:#241243;border:1px solid #000;box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
+.volume-slider::-moz-range-progress{height:8px;border-radius:5px;background:linear-gradient(90deg,#ff2a6d,#05d9e8)}
+.volume-slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd9e8,#ff7aa8 45%,#c21847);border:1px solid #000;box-shadow:0 2px 6px rgba(0,0,0,.55)}
+.volume-slider:focus-visible{outline:2px solid var(--accent2);outline-offset:2px;border-radius:8px}
 
 /* transport controls (Play / Stop, always visible) */
 .np-controls{display:flex;align-items:flex-start;gap:14px;flex-shrink:0}
@@ -395,7 +383,8 @@ body::after{content:"";position:fixed;left:-10%;right:-10%;bottom:-4%;height:36v
   .screen-status{font-size:9px;gap:7px}
   .vinyl-record{width:52px;height:52px}
   .np-info{min-width:120px}
-  .np-volume .volume-slider{display:none}
+  .np-volume{flex-basis:100%}
+  .np-volume .volume-slider{flex:1;width:auto;height:34px}
   .report-link{font-size:10px;padding:7px 10px}
   .filters{gap:5px}
   .filter-btn{font-size:9.5px;padding:6px 9px}
@@ -418,7 +407,7 @@ body::after{content:"";position:fixed;left:-10%;right:-10%;bottom:-4%;height:36v
     <div class="header-inner">
       <div class="logo">
         <div class="logo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.2l.9 1.9 2.1.3-1.5 1.5.35 2.1L12 7l-1.85 1 .35-2.1L9 4.4l2.1-.3z" fill="#ffd257"/><path d="M12 5.5L17 12h-2.6L18.5 17h-13L9.6 12H7z" fill="rgba(46,255,139,.18)" stroke="#2eff8b" stroke-width="1.3" stroke-linejoin="round"/><path d="M12 17v4M9 21h6" stroke="#ff2a6d" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="13.5" r=".9" fill="#05d9e8"/><circle cx="14" cy="15" r=".9" fill="#ff2a6d"/></svg></div>
-        <div class="logo-text">Gunty Radio<small>Web Tuner &middot; Home &amp; Portable</small></div>
+        <div class="logo-text">Gunty Radio</div>
       </div>
       <button class="big-stop-btn" id="bigStopBtn" title="Stop playing" aria-label="Stop playing" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg><span>Stop</span></button>
       <a class="report-link" href="mailto:teeody%2Bgithub@proton.me?subject=Gunty%20Radio%20Request%20or%20Problem%20Report">Request station or report problem</a>
@@ -453,11 +442,8 @@ body::after{content:"";position:fixed;left:-10%;right:-10%;bottom:-4%;height:36v
       </div>
       <div class="np-volume">
         <svg class="speaker" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-        <div class="knob-wrap" id="volKnobWrap">
-          <div class="knob" id="volKnob" role="slider" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75" tabindex="0"></div>
-        </div>
-        <span class="vol-label" id="volLabel">VOL</span>
-        <input type="range" class="volume-slider visually-hidden" id="volumeSlider" min="0" max="100" value="75" aria-label="Volume">
+        <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="75" aria-label="Volume">
+        <span class="vol-label" id="volLabel">75%</span>
       </div>
     </div>
   </div>
@@ -1935,9 +1921,17 @@ audio.addEventListener('loadedmetadata', () => {
   }
 });
 
+const volLabelEl = document.getElementById('volLabel');
+function syncVolumeUI(){
+  const v = Number(volumeSlider.value) || 0;
+  volumeSlider.style.setProperty('--fill', v + '%');
+  if(volLabelEl) volLabelEl.textContent = v + '%';
+}
 volumeSlider.addEventListener('input', () => {
   audio.volume = volumeSlider.value / 100;
+  syncVolumeUI();
 });
+syncVolumeUI();
 
 npPlayBtn.addEventListener('click', () => {
   if (isPlaying) pauseStation();
@@ -2061,54 +2055,6 @@ setInterval(tickClock, 15000);
     if(!reduced) requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
-})();
-
-/* rotary volume knob ----------------------------------------------------- */
-(function(){
-  const knob = document.getElementById('volKnob');
-  const slider = document.getElementById('volumeSlider');
-  if(!knob || !slider) return;
-  const MIN_ANGLE = -135, MAX_ANGLE = 135;
-  function angleFromValue(v){ return MIN_ANGLE + (MAX_ANGLE-MIN_ANGLE) * (v/100); }
-  function valueFromAngle(a){ return Math.round(100 * (a - MIN_ANGLE) / (MAX_ANGLE-MIN_ANGLE)); }
-  function setValue(v){
-    v = Math.max(0, Math.min(100, v));
-    slider.value = v;
-    knob.setAttribute('aria-valuenow', v);
-    knob.style.setProperty('--knob-angle', angleFromValue(v) + 'deg');
-    slider.dispatchEvent(new Event('input', { bubbles: true }));
-  }
-  // expose for rest of app
-  window.guntySetVolume = setValue;
-  knob.style.setProperty('--knob-angle', angleFromValue(Number(slider.value)||75) + 'deg');
-
-  let dragging = false, startY = 0, startX = 0, startVal = 75;
-  knob.addEventListener('pointerdown', (e) => {
-    dragging = true; startY = e.clientY; startX = e.clientX; startVal = Number(slider.value)||0;
-    knob.setPointerCapture(e.pointerId); e.preventDefault();
-  });
-  knob.addEventListener('pointermove', (e) => {
-    if(!dragging) return;
-    const dy = startY - e.clientY;       // up = louder
-    const dx = e.clientX - startX;       // right = louder
-    setValue(startVal + dy + dx);
-  });
-  function endDrag(e){ if(!dragging) return; dragging=false; try{ knob.releasePointerCapture(e.pointerId); }catch(_){} }
-  knob.addEventListener('pointerup', endDrag);
-  knob.addEventListener('pointercancel', endDrag);
-  knob.addEventListener('wheel', (e) => { e.preventDefault(); setValue((Number(slider.value)||0) + (e.deltaY<0?4:-4)); }, { passive:false });
-  knob.addEventListener('keydown', (e) => {
-    const v = Number(slider.value)||0;
-    if(e.key==='ArrowUp'||e.key==='ArrowRight'){ setValue(v+4); e.preventDefault(); }
-    else if(e.key==='ArrowDown'||e.key==='ArrowLeft'){ setValue(v-4); e.preventDefault(); }
-    else if(e.key==='Home'){ setValue(0); e.preventDefault(); }
-    else if(e.key==='End'){ setValue(100); e.preventDefault(); }
-  });
-  // keep knob in sync if slider changes elsewhere
-  slider.addEventListener('input', () => {
-    knob.style.setProperty('--knob-angle', angleFromValue(Number(slider.value)||0) + 'deg');
-    knob.setAttribute('aria-valuenow', slider.value);
-  });
 })();
 
 </script>

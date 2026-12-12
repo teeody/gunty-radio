@@ -7,7 +7,7 @@ hardware-radio chassis — with a portable-radio layout on mobile. The player ba
 in the background via the Media Session API.
 
 ## Features
-- Neon hardware UI: violet chassis, backlit LCD, scanlines, LEDs, rotary volume knob
+- Neon hardware UI: violet chassis, backlit LCD, scanlines, LEDs, touch-friendly volume slider
 - On-screen title shows **CHANNEL GUIDE** on All and the selected genre (e.g. PUNK, FAVORITES)
   otherwise — essential on mobile, where genre buttons are icon-only
 - **Spinning vinyl record** next to the player (spins only while audio is playing; click it for Play/Pause)
